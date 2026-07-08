@@ -1,0 +1,1850 @@
+/* =========================================================================
+   myBCA CASA Tiering & Gamification Hub — stylesheet
+   Tema visual disamakan dengan tampilan aplikasi myBCA asli: latar terang,
+   header/bottom-nav navy solid, kartu putih flat, aksen biru/teal BCA.
+   ========================================================================= */
+
+:root {
+  --navy: #005baa;
+  --navy-soft: #0a6bc2;
+
+  --blue: #3c82c8;
+  --blue-light: #5fa3de;
+  --blue-dim: rgba(60, 130, 200, 0.16);
+  --teal: #1eb4a0;
+
+  --gold: #d89b1c;
+  --gold-dim: rgba(216, 155, 28, 0.18);
+
+  --page-bg: #eef3f8;
+  --card-bg: #ffffff;
+  --card-border: #e7edf4;
+  --card-fill-alt: rgba(10, 102, 176, 0.07);
+  --card-fill-alt-strong: rgba(10, 102, 176, 0.13);
+  --icon-badge-bg: #e7f1fb;
+
+  --text-primary: #16233b;
+  --text-secondary: #5b6b82;
+  --text-muted: #98a6ba;
+  --text-on-navy: #ffffff;
+  --text-on-navy-dim: rgba(255, 255, 255, 0.68);
+
+  --success: #22b573;
+  --amber: #f5a623;
+  --danger: #e5484d;
+
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --shadow-card: 0 3px 16px rgba(15, 45, 90, 0.08);
+  --shadow-card-hover: 0 10px 26px rgba(15, 45, 90, 0.14);
+  --frame-width: 412px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text-primary);
+  background: #05070d;
+  -webkit-font-smoothing: antialiased;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------------------
+   Desktop backdrop + phone frame
+   ------------------------------------------------------------------------- */
+
+.desktop-backdrop {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background:
+    radial-gradient(ellipse 900px 500px at 20% 0%, rgba(10, 102, 176, 0.18), transparent 60%),
+    radial-gradient(ellipse 900px 600px at 85% 100%, rgba(18, 165, 148, 0.1), transparent 60%),
+    linear-gradient(180deg, #020409 0%, #060b16 100%);
+}
+
+.backdrop-brand {
+  position: fixed;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: rgba(245, 248, 252, 0.48);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: var(--frame-width);
+  height: 890px;
+  max-height: 92vh;
+  border-radius: 42px;
+  padding: 12px;
+  background: linear-gradient(160deg, #10233a, #05070d);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--page-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 22px;
+  background: #05070d;
+  border-radius: 14px;
+  z-index: 50;
+}
+
+/* On small viewports (actual mobile), drop the frame chrome entirely */
+@media (max-width: 460px) {
+  .desktop-backdrop {
+    padding: 0;
+    display: block;
+  }
+  .backdrop-brand {
+    display: none;
+  }
+  .phone-frame {
+    max-width: 100%;
+    width: 100%;
+    height: 100vh;
+    max-height: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .phone-screen {
+    border-radius: 0;
+  }
+  .phone-notch {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   App header — navy solid, seperti zona atas myBCA asli
+   ------------------------------------------------------------------------- */
+
+.app-header {
+  flex-shrink: 0;
+  padding: 30px 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--navy);
+  color: var(--text-on-navy);
+}
+
+.app-header.with-back {
+  gap: 10px;
+}
+
+.brand-logo {
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+.brand-logo b {
+  font-weight: 800;
+}
+
+.page-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-on-navy);
+  letter-spacing: 0.01em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.back-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-on-navy);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.back-btn .icon {
+  width: 18px;
+  height: 18px;
+  transform: rotate(180deg);
+}
+
+.header-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffd873;
+}
+.header-pill .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* -------------------------------------------------------------------------
+   Scrollable content area
+   ------------------------------------------------------------------------- */
+
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 24px;
+  scrollbar-width: thin;
+  background: var(--page-bg);
+}
+.app-content::-webkit-scrollbar {
+  width: 5px;
+}
+.app-content::-webkit-scrollbar-thumb {
+  background: rgba(10, 40, 80, 0.15);
+  border-radius: 3px;
+}
+
+.view {
+  animation: viewFadeIn 0.32s ease both;
+}
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Card (flat white, seperti kartu myBCA asli)
+   ------------------------------------------------------------------------- */
+
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 18px;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.glass-card.tight {
+  padding: 14px;
+}
+
+.glass-card.interactive {
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.glass-card.interactive:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--blue-dim);
+}
+.glass-card.interactive:active {
+  transform: scale(0.985);
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 22px 2px 10px;
+}
+.section-label:first-child {
+  margin-top: 4px;
+}
+
+/* -------------------------------------------------------------------------
+   Tier badge
+   ------------------------------------------------------------------------- */
+
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+.tier-badge.on-light {
+  background: var(--card-fill-alt);
+  border: 1px solid var(--card-border);
+}
+.tier-badge .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.tier-badge-btn {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.tier-badge-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+.tier-badge-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 48%, transparent 66%);
+  transform: translateX(-140%);
+  animation: badgeShine 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes badgeShine {
+  0%,
+  35% {
+    transform: translateX(-140%);
+  }
+  55%,
+  100% {
+    transform: translateX(140%);
+  }
+}
+.tier-badge-btn .icon.chev {
+  width: 13px;
+  height: 13px;
+  margin-left: 1px;
+}
+
+/* -------------------------------------------------------------------------
+   Home — status card (dua nada: gradient di atas, putih di bawah,
+   meniru kartu saldo myBCA asli)
+   ------------------------------------------------------------------------- */
+
+.status-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.status-card-top {
+  background: linear-gradient(120deg, var(--blue) 0%, var(--teal) 100%);
+  padding: 18px;
+  position: relative;
+}
+
+.status-card-bottom {
+  background: var(--card-bg);
+  padding: 18px;
+}
+
+.status-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.customer-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.customer-account {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 2px;
+}
+
+.balance-block {
+  margin-top: 0;
+}
+.balance-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.balance-amount {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-top: 2px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* segmented progress bar (Bagian 7) */
+.segbar-wrap {
+  margin-top: 18px;
+}
+.segbar-track {
+  display: flex;
+  gap: 4px;
+  height: 10px;
+}
+.segbar-seg {
+  flex: 1;
+  border-radius: 6px;
+  background: #e7edf4;
+  overflow: hidden;
+  position: relative;
+}
+.segbar-seg .fill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  border-radius: 6px;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.segbar-seg.locked .fill {
+  background: linear-gradient(90deg, #a6b1c2, #c7d0da);
+}
+.segbar-seg.amber .fill {
+  background: linear-gradient(90deg, var(--amber), var(--gold));
+}
+.segbar-seg.green .fill {
+  background: linear-gradient(90deg, var(--teal), var(--success));
+}
+.segbar-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.action-sentence {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--blue-dim);
+  border: 1px solid rgba(10, 102, 176, 0.22);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+.action-sentence.congrats {
+  background: rgba(34, 181, 115, 0.12);
+  border-color: rgba(34, 181, 115, 0.3);
+}
+.action-sentence.warning {
+  background: rgba(229, 72, 77, 0.1);
+  border-color: rgba(229, 72, 77, 0.28);
+}
+.action-sentence.compact {
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 10px;
+}
+
+.detail-toggle {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--blue);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+.detail-toggle .icon {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s ease;
+}
+.detail-toggle.open .icon {
+  transform: rotate(180deg);
+}
+
+.breakdown-panel {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--card-border);
+  display: none;
+}
+.breakdown-panel.open {
+  display: block;
+  animation: viewFadeIn 0.25s ease both;
+}
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  padding: 6px 0;
+  color: var(--text-secondary);
+}
+.breakdown-row b {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+.breakdown-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: #e7edf4;
+  margin: 0 10px;
+  overflow: hidden;
+}
+.breakdown-bar .fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+/* -------------------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 14px;
+  padding: 13px 18px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: linear-gradient(90deg, var(--blue), var(--blue-light));
+  color: #ffffff;
+}
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.btn-gold {
+  background: linear-gradient(90deg, var(--gold), #f0c05a);
+  color: #3a2a00;
+}
+.btn-ghost {
+  background: var(--card-fill-alt);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+}
+.btn-ghost:hover {
+  background: var(--card-fill-alt-strong);
+}
+.btn-block {
+  width: 100%;
+}
+.btn-sm {
+  padding: 8px 13px;
+  font-size: 12.5px;
+  border-radius: 10px;
+}
+
+/* -------------------------------------------------------------------------
+   Ledger mini (Home summary of 5 tiers)
+   ------------------------------------------------------------------------- */
+
+.ledger-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.ledger-strip::-webkit-scrollbar {
+  display: none;
+}
+.ledger-chip {
+  flex-shrink: 0;
+  min-width: 74px;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--card-fill-alt);
+  border: 1px solid var(--card-border);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.ledger-chip .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0 auto 6px;
+}
+.ledger-chip.active {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+  color: var(--text-primary);
+  font-weight: 700;
+  background: #ffffff;
+}
+
+/* -------------------------------------------------------------------------
+   Gacha banner (Home)
+   ------------------------------------------------------------------------- */
+
+.gacha-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(120deg, rgba(216, 155, 28, 0.14), rgba(10, 102, 176, 0.08));
+  border: 1px solid rgba(216, 155, 28, 0.3);
+}
+.gacha-banner-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--gold-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+.gacha-banner-icon .icon {
+  width: 24px;
+  height: 24px;
+}
+.gacha-banner-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.gacha-banner-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* -------------------------------------------------------------------------
+   Tier roadmap (Tier Detail page)
+   ------------------------------------------------------------------------- */
+
+.roadmap {
+  position: relative;
+  padding-left: 30px;
+}
+.roadmap::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, #dbe4ee, #c3d0e0);
+}
+
+.roadmap-item {
+  position: relative;
+  margin-bottom: 14px;
+}
+.roadmap-dot {
+  position: absolute;
+  left: -30px;
+  top: 20px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--icon-badge-bg);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+}
+.roadmap-dot .icon {
+  width: 13px;
+  height: 13px;
+}
+.roadmap-item.active .roadmap-dot {
+  background: var(--blue);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px var(--blue-dim);
+}
+
+.roadmap-card {
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.roadmap-item.active .roadmap-card {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue), 0 8px 22px rgba(10, 102, 176, 0.16);
+}
+
+.roadmap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.roadmap-tier-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+.roadmap-tier-dotcolor {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.roadmap-syarat {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  margin-left: 20px;
+}
+.roadmap-current-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--blue);
+  padding: 3px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+
+.roadmap-chevron {
+  transition: transform 0.25s ease;
+  color: var(--text-muted);
+}
+.roadmap-item.expanded .roadmap-chevron {
+  transform: rotate(180deg);
+}
+
+.roadmap-benefits {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.roadmap-item.expanded .roadmap-benefits {
+  max-height: 320px;
+}
+.roadmap-benefits-inner {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--card-border);
+}
+.benefit-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  padding: 4px 0;
+}
+.benefit-row .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--success);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* -------------------------------------------------------------------------
+   Misi page
+   ------------------------------------------------------------------------- */
+
+.misi-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--card-border);
+  cursor: pointer;
+}
+.misi-item:last-child {
+  border-bottom: none;
+}
+.misi-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1.5px solid #c7d0de;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.15s ease;
+}
+.misi-check .icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all 0.15s ease;
+  color: #ffffff;
+}
+.misi-item.done .misi-check {
+  background: var(--success);
+  border-color: var(--success);
+}
+.misi-item.done .misi-check .icon {
+  opacity: 1;
+  transform: scale(1);
+}
+.misi-label {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+.misi-item.done .misi-label {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.misi-poin {
+  font-size: 11px;
+  color: var(--blue);
+  font-weight: 700;
+  margin-top: 3px;
+}
+
+.ekosistem-lock-card {
+  text-align: center;
+  padding: 30px 18px;
+}
+.ekosistem-lock-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--icon-badge-bg);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+/* -------------------------------------------------------------------------
+   Ekosistem page
+   ------------------------------------------------------------------------- */
+
+.eko-person-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--card-border);
+}
+.eko-person-row:last-child {
+  border-bottom: none;
+}
+.eko-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--icon-badge-bg);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.eko-person-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.eko-person-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+.status-chip {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.status-chip.on {
+  background: rgba(34, 181, 115, 0.14);
+  color: var(--success);
+  border-color: rgba(34, 181, 115, 0.35);
+}
+.status-chip.off {
+  background: #eef1f6;
+  color: var(--text-muted);
+  border-color: var(--card-border);
+}
+
+.cap-meter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.eko-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--gold);
+  background: var(--gold-dim);
+  border: 1px solid rgba(216, 155, 28, 0.3);
+  padding: 4px 9px;
+  border-radius: 999px;
+  margin-top: 12px;
+}
+.eko-verified-badge .icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* -------------------------------------------------------------------------
+   Gacha screen
+   ------------------------------------------------------------------------- */
+
+.wheel-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 4px;
+}
+.wheel-pointer {
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 16px solid var(--gold);
+  margin-bottom: -6px;
+  z-index: 2;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+.wheel-outer {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  padding: 8px;
+  background: conic-gradient(from 0deg, var(--gold), var(--blue), var(--gold));
+  box-shadow: 0 0 0 1px var(--card-border), 0 12px 34px rgba(15, 45, 90, 0.18);
+}
+.wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  background: #eef3f8;
+  transform: rotate(0deg);
+  transition: transform 4.2s cubic-bezier(0.12, 0.72, 0.12, 1);
+}
+.wheel-seg {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 50%, 100% 0%, 100% 21%);
+  transform-origin: 50% 50%;
+  display: flex;
+}
+.wheel-seg-label {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #ffffff;
+  width: 60px;
+  text-align: center;
+  transform-origin: top center;
+}
+.wheel-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--gold), #b87f14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 10.5px;
+  color: #ffffff;
+  box-shadow: 0 0 0 4px var(--gold-dim);
+  z-index: 3;
+}
+
+.wheel-spinning .wheel {
+  transition-duration: 4.2s;
+}
+
+.ticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.ticket-row .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.rarity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.rarity-card {
+  border-radius: var(--radius-sm);
+  padding: 12px 8px;
+  text-align: center;
+  border: 1px solid var(--card-border);
+  background: var(--card-fill-alt);
+}
+.rarity-card .rarity-icon {
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 6px;
+}
+.rarity-name {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.rarity-example {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+.history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+.history-row:last-child {
+  border-bottom: none;
+}
+.history-date {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* -------------------------------------------------------------------------
+   Bottom navigation — navy solid, seperti bottom-nav myBCA asli
+   ------------------------------------------------------------------------- */
+
+.bottom-nav {
+  flex-shrink: 0;
+  display: flex;
+  padding: 8px 6px calc(env(safe-area-inset-bottom, 0px) + 8px);
+  background: var(--navy);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 2px;
+  border-radius: 12px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+.nav-item .icon {
+  width: 21px;
+  height: 21px;
+}
+.nav-item.active {
+  color: #ffffff;
+}
+.nav-item:active {
+  transform: scale(0.94);
+}
+
+/* -------------------------------------------------------------------------
+   Toast / Modal
+   ------------------------------------------------------------------------- */
+
+.toast-host {
+  position: absolute;
+  top: 60px;
+  left: 16px;
+  right: 16px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  background: var(--navy);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: toastIn 0.3s ease both;
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 35, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 30px;
+  animation: toastIn 0.25s ease both;
+}
+.modal-card {
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+  padding: 28px 22px 22px;
+}
+.modal-rarity-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-rarity-icon .icon {
+  width: 32px;
+  height: 32px;
+}
+.modal-title {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.modal-prize-name {
+  font-size: 19px;
+  font-weight: 800;
+  margin-top: 6px;
+  color: var(--text-primary);
+}
+.modal-rarity-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* -------------------------------------------------------------------------
+   Simulator page
+   ------------------------------------------------------------------------- */
+
+.mode-toggle {
+  display: flex;
+  padding: 4px;
+  background: var(--card-fill-alt);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+.mode-toggle button {
+  flex: 1;
+  padding: 9px 6px;
+  border: none;
+  border-radius: 11px;
+  background: none;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.mode-toggle button.active {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.sim-field {
+  margin-bottom: 18px;
+}
+.sim-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.sim-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.sim-field-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #dbe4ee;
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 45, 90, 0.3);
+}
+input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid #ffffff;
+  cursor: pointer;
+}
+
+select,
+.sim-select {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+select option {
+  background: #ffffff;
+  color: var(--text-primary);
+}
+
+.sim-total-card {
+  text-align: center;
+  padding: 22px 18px;
+}
+.sim-total-score {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+}
+.sim-total-max {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.sim-status-badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.sim-status-badge.locked {
+  background: rgba(229, 72, 77, 0.12);
+  color: var(--danger);
+}
+.sim-status-badge.amber {
+  background: rgba(245, 166, 35, 0.16);
+  color: var(--amber);
+}
+.sim-status-badge.green {
+  background: rgba(34, 181, 115, 0.16);
+  color: var(--success);
+}
+
+.sim-breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.sim-breakdown-table td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--card-border);
+  color: var(--text-secondary);
+}
+.sim-breakdown-table tr:last-child td {
+  border-bottom: none;
+}
+.sim-breakdown-table td:last-child {
+  text-align: right;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* -------------------------------------------------------------------------
+   Misc utility
+   ------------------------------------------------------------------------- */
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.muted {
+  color: var(--text-muted);
+}
+.small {
+  font-size: 12px;
+}
+.mt-0 {
+  margin-top: 0;
+}
+.text-center {
+  text-align: center;
+}
+.empty-hint {
+  text-align: center;
+  padding: 24px 10px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+.reset-link {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  width: 100%;
+}
+
+/* -------------------------------------------------------------------------
+   Home header (custom, meniru header myBCA asli)
+   ------------------------------------------------------------------------- */
+
+.home-header {
+  flex-shrink: 0;
+  padding: 30px 20px 18px;
+  background: var(--navy);
+  color: var(--text-on-navy);
+}
+
+.home-header-row1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.home-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.home-header-actions button {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+}
+.home-greeting {
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.02em;
+}
+.home-greeting b {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* -------------------------------------------------------------------------
+   Account card — bagian nomor rekening
+   ------------------------------------------------------------------------- */
+
+.account-number-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+}
+.account-number-row button {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  display: flex;
+  padding: 2px;
+}
+.account-number-row .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.balance-row-flex {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.balance-eye-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  margin-bottom: 2px;
+}
+.balance-eye-btn .icon {
+  width: 19px;
+  height: 19px;
+}
+.balance-divider {
+  height: 1px;
+  background: var(--card-border);
+  margin: 14px 0 12px;
+}
+.account-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  width: 100%;
+  padding: 2px 0;
+}
+.account-link-row .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* -------------------------------------------------------------------------
+   Promo banner (Gacha) — dibuat dengan CSS murni, tanpa gambar eksternal
+   ------------------------------------------------------------------------- */
+
+.gacha-promo-banner {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  padding: 22px 16px;
+  text-align: center;
+  background: linear-gradient(135deg, #4fb8ea 0%, #8fe0f2 100%);
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+.gacha-promo-banner:hover {
+  transform: translateY(-2px);
+}
+.gacha-promo-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.9);
+}
+.gacha-promo-orb .icon {
+  width: 55%;
+  height: 55%;
+}
+.gacha-promo-title {
+  font-weight: 800;
+  font-size: 16px;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(10, 40, 70, 0.3);
+  position: relative;
+  letter-spacing: 0.01em;
+}
+.gacha-promo-sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.95);
+  margin-top: 3px;
+  font-weight: 600;
+  position: relative;
+  text-shadow: 0 1px 4px rgba(10, 40, 70, 0.25);
+}
+.gacha-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  background: #ffb020;
+  color: #3a2500;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  position: relative;
+}
+.gacha-promo-cta .icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* -------------------------------------------------------------------------
+   Main Menu grid (dekoratif, meniru grid menu myBCA asli)
+   ------------------------------------------------------------------------- */
+
+.main-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 2px 14px;
+}
+.main-menu-head h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+.main-menu-edit {
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.main-menu-edit .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 4px;
+  margin-bottom: 18px;
+}
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  background: none;
+  border: none;
+  font-family: inherit;
+  padding: 0;
+}
+.menu-icon-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--icon-badge-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  position: relative;
+}
+.menu-icon-badge .icon {
+  width: 22px;
+  height: 22px;
+}
+.menu-item-label {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.menu-new-badge {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  background: #ff8a00;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* -------------------------------------------------------------------------
+   NFC Pay bar (dekoratif)
+   ------------------------------------------------------------------------- */
+
+.nfc-pay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+}
+.nfc-pay-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.nfc-pay-left .icon {
+  color: var(--blue);
+  width: 20px;
+  height: 20px;
+}
+.nfc-pay-right {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.nfc-pay-right .icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* -------------------------------------------------------------------------
+   Tiering Hub — tab bar (Tier / Misi / Gacha / Simulator)
+   ------------------------------------------------------------------------- */
+
+.hub-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hub-tabs::-webkit-scrollbar {
+  display: none;
+}
+.hub-tab {
+  flex-shrink: 0;
+  padding: 9px 17px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.hub-tab.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+/* -------------------------------------------------------------------------
+   Bottom nav — item raised (FAB QRIS) & dot notifikasi
+   ------------------------------------------------------------------------- */
+
+.nav-fab-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.nav-fab {
+  position: absolute;
+  top: -24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-light), var(--teal));
+  border: 4px solid var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
+  cursor: pointer;
+}
+.nav-fab .icon {
+  width: 22px;
+  height: 22px;
+  color: #ffffff;
+}
+.nav-fab-label {
+  margin-top: 31px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.nav-item-dot-wrap {
+  position: relative;
+}
+.nav-dot {
+  position: absolute;
+  top: -1px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff8a00;
+  border: 1.5px solid var(--navy);
+}
+
+/* -------------------------------------------------------------------------
+   Placeholder page (Activity / For You / My Account)
+   ------------------------------------------------------------------------- */
+
+.placeholder-card {
+  text-align: center;
+  padding: 54px 22px;
+}
+.placeholder-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--icon-badge-bg);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+.placeholder-icon .icon {
+  width: 26px;
+  height: 26px;
+}
+.placeholder-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.placeholder-desc {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 280px;
+  margin: 0 auto;
+}
