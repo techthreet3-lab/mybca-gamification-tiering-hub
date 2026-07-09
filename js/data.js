@@ -45,10 +45,9 @@ const TIER_META = {
     tagline: 'Awal perjalanan finansialmu bersama BCA',
     syarat: 'Saldo rata-rata harian Rp500.000 – Rp4.999.999',
     benefits: [
-      'Bebas biaya administrasi bulanan dasar',
-      'Akses penuh fitur myBCA & BCA mobile',
-      '1x bebas biaya tarik tunai ATM non-BCA / bulan',
-      'Poin BCA Rewards standar (1x multiplier)',
+      'Bebas biaya admin bulanan (syarat: minimal 1x transaksi)',
+      'Diskon pembelian ultra voucher Rp5.000',
+      'Bebas biaya admin pembayaran tagihan (Rp5.000)',
     ],
   },
   Gold: {
@@ -59,11 +58,10 @@ const TIER_META = {
     tagline: 'Nikmati lebih banyak keuntungan transaksi harian',
     syarat: 'Saldo rata-rata harian Rp5.000.000 – Rp49.999.999',
     benefits: [
-      'Semua benefit Silver',
-      'Cashback QRIS 1% (maks. Rp50.000/bulan)',
-      '3x bebas biaya transfer antar bank / bulan',
-      'Akses lounge bandara domestik 2x / tahun',
-      'Multiplier poin BCA Rewards 1,2x',
+      'Bebas biaya admin bulanan',
+      'Diskon pembelian ultra voucher Rp10.000',
+      'Bebas biaya admin pembayaran tagihan (Rp5.000)',
+      'Cashback transaksi EDC BCA/QRIS/Kartu Kredit BCA s/d 1% (maks Rp20.000)',
     ],
   },
   Platinum: {
@@ -74,12 +72,10 @@ const TIER_META = {
     tagline: 'Layanan prioritas untuk nasabah terpercaya',
     syarat: 'Saldo rata-rata harian Rp50.000.000 – Rp249.999.999',
     benefits: [
-      'Semua benefit Gold',
-      'Relationship Manager on-call',
-      'Bebas biaya transfer antar bank unlimited',
-      'Akses lounge domestik unlimited + internasional 2x / tahun',
-      'Prioritas approval kartu kredit & KPR',
-      'Multiplier poin BCA Rewards 1,5x',
+      'Bebas admin + diskon voucher Rp15.000',
+      'Cashback EDC/QRIS/Kartu Kredit BCA s/d 1% (maks Rp25.000)',
+      'Gratis BI FAST 10x (Rp2.500/transaksi)',
+      'PASS-PORT TO FUN: 3 pemenang @Rp10 juta (pool Rp30 juta/bulan)',
     ],
   },
   Sapphire: {
@@ -90,12 +86,10 @@ const TIER_META = {
     tagline: 'Keuntungan meluas untuk kamu dan keluarga',
     syarat: 'Saldo rata-rata harian Rp250.000.000 – Rp499.999.999',
     benefits: [
-      'Semua benefit Platinum',
-      'Dedicated Relationship Manager pribadi',
-      'Akses Wealth Management advisory',
-      'Ekosistem benefit untuk anggota Kartu Keluarga',
-      'Diskon premi proteksi BCA Life',
-      'Multiplier poin BCA Rewards 2x',
+      'Bebas admin + diskon voucher Rp20.000',
+      'Cashback s/d 1% (maks ~Rp30.000, min. transaksi Rp100.000)',
+      'Gratis BI FAST 15x',
+      'PASS-PORT TO FUN: 3 pemenang @Rp20 juta (pool Rp60 juta/bulan)',
     ],
   },
   Diamond: {
@@ -106,12 +100,11 @@ const TIER_META = {
     tagline: 'Status tertinggi — private banking privileges',
     syarat: 'Saldo rata-rata harian ≥ Rp500.000.000',
     benefits: [
-      'Semua benefit Sapphire',
-      'Private banking privileges',
-      'Payroll karyawan & rekening usaha terintegrasi',
-      'Undangan eksklusif BCA Prioritas Event',
-      'Personal financial consultant',
-      'Multiplier poin BCA Rewards 3x',
+      'Bebas admin + diskon voucher Rp25.000',
+      'Cashback s/d 1% (maks ~Rp35.000, min. transaksi Rp100.000)',
+      'Gratis BI FAST 20x',
+      'PASS-PORT TO FUN: 3 pemenang @Rp30 juta (pool Rp90 juta/bulan)',
+      'Lounge bandara domestik maks 1x/bulan (Rp300.000)',
     ],
   },
 };
@@ -167,10 +160,10 @@ function createDefaultState() {
     simulatorMode: 'nasabah', // 'nasabah' | 'internal'
     activity: {
       misiSoldex: [
-        { id: 'aktivasi', label: 'Aktivasi & login myBCA minimal 15 hari bulan ini', done: true, poin: 5 },
-        { id: 'fitur', label: 'Gunakan minimal 3 fitur digital berbeda (Sakuku, KlikBCA, Halo BCA, dll.)', done: false, poin: 5 },
-        { id: 'autodebet', label: 'Setoran rutin / autodebet aktif bulan ini', done: false, poin: 5 },
-        { id: 'edukasi', label: 'Ikuti 1 program edukasi keuangan BCA (webinar/artikel in-app)', done: false, poin: 5 },
+        { id: 'deposito', label: 'Buka Deposito Berjangka baru', done: true, poin: 5 },
+        { id: 'reksadana', label: 'Top Up Reksadana', done: false, poin: 5 },
+        { id: 'rupiahpocket', label: 'Top Up Rupiah Pocket', done: false, poin: 5 },
+        { id: 'bcalife', label: 'Aktivasi Proteksi BCA Life', done: false, poin: 5 },
       ],
       freshFundPercent: 20, // 0-100, dikonversi linear ke 0-15 poin
       qrisPercent: 20, // 0-100, dikonversi linear ke 0-15 poin
